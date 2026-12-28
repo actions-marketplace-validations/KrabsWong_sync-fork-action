@@ -24,9 +24,13 @@ inputs:
     required: false
     default: ''
   strategy:
-    description: 'fast-forward refuses divergent branches; merge creates a merge commit; reset overwrites them.'
+    description: 'fast-forward refuses divergent branches; merge creates a merge commit; rebase replays fork commits; rebase-squash puts fork content in one commit on upstream; reset overwrites.'
     required: false
     default: 'fast-forward'
+  rebase-conflict:
+    description: 'For rebase, fail on conflicts or prefer the upstream side of a conflicting hunk.'
+    required: false
+    default: 'fail'
   dry-run:
     description: 'Resolve and validate everything without changing the fork branch.'
     required: false
@@ -38,7 +42,7 @@ outputs:
   previous-sha:
     description: 'Fork branch commit before the action ran.'
   sha:
-    description: 'Fork branch commit after the action ran, or the target upstream commit in dry-run mode.'
+    description: 'Fork branch commit after the action ran, or the computed result commit in dry-run mode.'
   upstream-sha:
     description: 'Upstream branch commit used as the sync source.'
   strategy:
